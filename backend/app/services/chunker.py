@@ -28,7 +28,7 @@ def chunk_pages(pages: list[tuple[int, str]], size: int | None = None, overlap: 
 
         def flush(carry_overlap: bool = True):
             nonlocal buf, buf_len, buf_section, has_body
-            body = " ".join(buf).strip()
+            body = "\n".join(buf).strip()
             if body:
                 chunks.append(Chunk(len(chunks), page_number, buf_section, body))
             keep: list[str] = []
@@ -58,7 +58,7 @@ def chunk_pages(pages: list[tuple[int, str]], size: int | None = None, overlap: 
                 buf.append(piece)
                 buf_len += len(piece) + 1
         if buf:
-            body = " ".join(buf).strip()
+            body = "\n".join(buf).strip()
             if body and not (chunks and chunks[-1].text.endswith(body) and chunks[-1].page_number == page_number):
                 chunks.append(Chunk(len(chunks), page_number, buf_section, body))
     for i, c in enumerate(chunks):

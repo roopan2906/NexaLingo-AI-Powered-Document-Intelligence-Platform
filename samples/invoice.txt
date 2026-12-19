@@ -1,0 +1,10 @@
+INVOICE
+Invoice No: INV-2026-0042
+Bill to: Globex Corporation, 100 Main Street
+Invoice date: 5 January 2026   Due date: 4 February 2026
+Description Quantity Unit price
+Consulting services 10 $150.00
+Subtotal $1,500.00
+Tax 18% $270.00
+Total due $1,770.00
+Payment terms: net 30 days. Please pay the amount due by bank transfer.

@@ -28,7 +28,9 @@ backend/data/
 *.pt
 *.pth
 *.onnx
-models/
+/models/
+/backend/models/
+/backend/data/models/
 .cache/
 huggingface/
 
@@ -43,3 +45,4 @@ frontend/coverage/
 .idea/
 .vscode/*
 !.vscode/extensions.json
+*.tsbuildinfo

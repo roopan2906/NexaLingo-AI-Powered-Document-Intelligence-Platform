@@ -6,7 +6,6 @@ the failure is cached for a few minutes and callers fall back to lightweight eng
 ever downloads silently when ``HF_ALLOW_DOWNLOAD=false``.
 """
 import logging
-import socket
 import threading
 import time
 from dataclasses import dataclass, field
@@ -45,10 +44,15 @@ class _Registry:
         now = time.time()
         if self._hub_reachable and now - self._hub_reachable[0] < 120:
             return self._hub_reachable[1]
-        try:
-            socket.create_connection(("huggingface.co", 443), timeout=settings.hf_connect_timeout).close()
+        try:  # a real HTTPS round-trip: TCP connect alone can succeed through filtering proxies
+            import urllib.error
+            import urllib.request
+
+            urllib.request.urlopen(urllib.request.Request("https://huggingface.co", method="HEAD"), timeout=settings.hf_connect_timeout).close()
             ok = True
-        except OSError:
+        except urllib.error.HTTPError:
+            ok = True  # the server answered
+        except Exception:  # noqa: BLE001 - URLError, ssl errors, timeouts ...
             ok = False
         self._hub_reachable = (now, ok)
         return ok

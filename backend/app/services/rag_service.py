@@ -166,7 +166,8 @@ def _extractive_answer(q: str, hits: list[dict], engine: str, max_sentences: int
     sims = mat @ qv
     scored = []
     for (_, hi, si, s), sim in zip(cands, sims):
-        overlap = len(qt & set(content_tokens(s))) / len(qt) if qt else 0
+        sect = set(content_tokens(hits[hi].get("section") or ""))
+        overlap = len(qt & (set(content_tokens(s)) | sect)) / len(qt) if qt else 0
         scored.append((0.6 * float(sim) + 0.4 * overlap + 0.05 * (1 - hi / len(hits)), hi, si, s, overlap))
     scored.sort(reverse=True)
     best = [t for t in scored[:max_sentences] if t[0] > 0.12 and (t[4] > 0 or not qt or engine.startswith("sentence"))]
