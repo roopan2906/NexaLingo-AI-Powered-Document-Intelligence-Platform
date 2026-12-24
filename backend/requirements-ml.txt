@@ -1,0 +1,7 @@
+# Heavy transformer stack. Install on machines that can reach huggingface.co.
+-r requirements.txt
+torch>=2.2
+transformers>=4.40
+sentence-transformers>=3.0
+tokenizers>=0.19
+sentencepiece>=0.2

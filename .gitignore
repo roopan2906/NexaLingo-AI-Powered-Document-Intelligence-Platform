@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Secrets & local config
+.env
+.env.*
+!.env.example
+
+# Databases, uploads, vectors, generated reports, model weights
+*.db
+*.sqlite
+*.sqlite3
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/data/
+*.npz
+*.faiss
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+/models/
+/backend/models/
+/backend/data/models/
+.cache/
+huggingface/
+
+# Node
+node_modules/
+frontend/dist/
+frontend/coverage/
+*.log
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.tsbuildinfo
